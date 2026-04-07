@@ -1,5 +1,6 @@
 import java.util.Arrays;
 import java.util.Random;
+import java.util.Scanner;
 
 public class App {
     static final int[] tamanhosTesteGrande =  { 31_250_000, 62_500_000, 125_000_000, 250_000_000, 500_000_000 };
@@ -8,6 +9,47 @@ public class App {
     static Random aleatorio = new Random();
     static long operacoes;
     static double nanoToMilli = 1.0/1_000_000;
+
+    static void exibirMenu() {
+        System.out.println("\n========================================");
+        System.out.println("Escolha o metodo de ordenacao:");
+        System.out.println("1 - BubbleSort");
+        System.out.println("2 - InsertionSort");
+        System.out.println("3 - SelectionSort");
+        System.out.println("4 - Mergesort");
+        System.out.println("0 - Sair");
+        System.out.print("Opcao: ");
+    }
+
+    static IOrdenador<Integer> criarOrdenador(int opcao) {
+        switch (opcao) {
+            case 1:
+                return new BubbleSort<>();
+            case 2:
+                return new InsertionSort<>();
+            case 3:
+                return new SelectionSort<>();
+            case 4:
+                return new Mergesort<>();
+            default:
+                return null;
+        }
+    }
+
+    static String nomeMetodo(int opcao) {
+        switch (opcao) {
+            case 1:
+                return "BubbleSort";
+            case 2:
+                return "InsertionSort";
+            case 3:
+                return "SelectionSort";
+            case 4:
+                return "Mergesort";
+            default:
+                return "Opcao invalida";
+        }
+    }
     
 
     /**
@@ -40,38 +82,41 @@ public class App {
     public static void main(String[] args) {
         int[] tamanhos = tamanhosTestePequeno;
 
-        for (int tam : tamanhos) {
-            Integer[] vetorOriginal = gerarVetorObjetos(tam);
+        try (Scanner scanner = new Scanner(System.in)) {
+            int opcao;
 
-            BubbleSort<Integer> bolha = new BubbleSort<>();
-            InsertionSort<Integer> insercao = new InsertionSort<>();
-            SelectionSort<Integer> selecao = new SelectionSort<>();
+            do {
+                exibirMenu();
+                opcao = scanner.nextInt();
 
-            Integer[] vetorOrdenadoBolha = bolha.ordenar(vetorOriginal);
-            Integer[] vetorOrdenadoInsercao = insercao.ordenar(vetorOriginal);
-            Integer[] vetorOrdenadoSelecao = selecao.ordenar(vetorOriginal);
+                if (opcao == 0) {
+                    System.out.println("Encerrando o programa.");
+                    break;
+                }
 
-            System.out.println("\n========================================");
-            System.out.println("Tamanho do vetor: " + tam);
-            System.out.println("Vetor original: " + Arrays.toString(vetorOriginal));
+                IOrdenador<Integer> ordenador = criarOrdenador(opcao);
 
-            System.out.println("\nBubbleSort:");
-            System.out.println("Vetor ordenado: " + Arrays.toString(vetorOrdenadoBolha));
-            System.out.println("Comparações: " + bolha.getComparacoes());
-            System.out.println("Movimentações: " + bolha.getMovimentacoes());
-            System.out.println("Tempo de ordenação (ms): " + bolha.getTempoOrdenacao());
+                if (ordenador == null) {
+                    System.out.println("Opcao invalida. Tente novamente.");
+                    continue;
+                }
 
-            System.out.println("\nInsertionSort:");
-            System.out.println("Vetor ordenado: " + Arrays.toString(vetorOrdenadoInsercao));
-            System.out.println("Comparações: " + insercao.getComparacoes());
-            System.out.println("Movimentações: " + insercao.getMovimentacoes());
-            System.out.println("Tempo de ordenação (ms): " + insercao.getTempoOrdenacao());
+                System.out.println("\nMetodo escolhido: " + nomeMetodo(opcao));
 
-            System.out.println("\nSelectionSort:");
-            System.out.println("Vetor ordenado: " + Arrays.toString(vetorOrdenadoSelecao));
-            System.out.println("Comparações: " + selecao.getComparacoes());
-            System.out.println("Movimentações: " + selecao.getMovimentacoes());
-            System.out.println("Tempo de ordenação (ms): " + selecao.getTempoOrdenacao());
+                for (int tam : tamanhos) {
+                    Integer[] vetorOriginal = gerarVetorObjetos(tam);
+                    Integer[] vetorOrdenado = ordenador.ordenar(vetorOriginal);
+
+                    System.out.println("\n========================================");
+                    System.out.println("Tamanho do vetor: " + tam);
+                    System.out.println("Vetor original: " + Arrays.toString(vetorOriginal));
+                    System.out.println("\n" + nomeMetodo(opcao) + ":");
+                    System.out.println("Vetor ordenado: " + Arrays.toString(vetorOrdenado));
+                    System.out.println("Comparações: " + ordenador.getComparacoes());
+                    System.out.println("Movimentações: " + ordenador.getMovimentacoes());
+                    System.out.println("Tempo de ordenação (ms): " + ordenador.getTempoOrdenacao());
+                }
+            } while (true);
         }
     }
 }

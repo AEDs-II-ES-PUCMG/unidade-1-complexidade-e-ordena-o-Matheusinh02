@@ -14,12 +14,15 @@ Implementar e comparar os algoritmos de ordenação:
 - Bubble Sort
 - Insertion Sort
 - Selection Sort
+- Mergesort
 
 Todos implementados de forma genérica com a interface `IOrdenador<T>`, registrando:
 
 - comparações
 - movimentações
 - tempo de ordenação (ms)
+
+Além disso, o sistema permite que o usuário escolha, por menu no terminal, qual estratégia de ordenação deseja executar.
 
 ## Arquivos principais
 
@@ -28,12 +31,37 @@ Todos implementados de forma genérica com a interface `IOrdenador<T>`, registra
 - `src/BubbleSort.java`
 - `src/InsertionSort.java`
 - `src/SelectionSort.java`
+- `src/Mergesort.java`
+
+## Funcionamento
+
+Ao executar o programa, um menu é exibido com as opções de algoritmos disponíveis:
+
+- 1 - BubbleSort
+- 2 - InsertionSort
+- 3 - SelectionSort
+- 4 - Mergesort
+- 0 - Sair
+
+Após a escolha, o sistema gera vetores de teste e exibe:
+
+- vetor original
+- vetor ordenado
+- número de comparações
+- número de movimentações
+- tempo de ordenação em milissegundos
 
 ## Execução
 
 Na raiz do projeto:
 
-1. `javac .\src\*.java`
-2. `java -cp .\src App`
+1. `chcp 65001`
+2. `javac -encoding UTF-8 .\src\*.java`
+3. `java -cp .\src App`
+
+Se estiver usando PowerShell, também pode configurar a saída UTF-8 antes de compilar:
+
+`[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()`
+
 
 
